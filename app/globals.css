@@ -21,6 +21,10 @@ body {
   overflow-x: hidden;
 }
 
+/* 見比べ(2026-12-08): B案(html.plan-b)は下の区画の写真を隠して後ろの映画を透かす。A案では B案用の薄幕を隠す */
+html.plan-b .plan-photo { display: none; }
+html:not(.plan-b) .plan-b-only { display: none; }
+
 /* ピン留め3Dキャンバス（スクロールしても画面に留まる） */
 .orb-canvas {
   position: fixed; inset: 0; z-index: 10; pointer-events: none;

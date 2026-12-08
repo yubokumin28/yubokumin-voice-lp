@@ -13,14 +13,25 @@ const pad = (n: number) => String(n).padStart(4, "0");
 const AHEAD = 60; // 先に読むコマ(約4秒)
 const BEHIND = 24; // 後ろに残すコマ
 const MAX_LOADING = 8;
-const PAGE = GROW_FILM.layout === "page";
-// page の時、冒頭の1画面に出し続ける章(Hero と同じ中身)
+// page(B案)の時、冒頭の1画面に出し続ける章(Hero と同じ中身)
 const HERO_I = GROW_FILM.chapters.findIndex((c) => "hero" in c && c.hero);
 
 export default function GrowFilm() {
   const wrapRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [chapter, setChapter] = useState(0);
+  // A案 / B案(?plan=a|b)。B案の時は <html> に plan-b を付け、globals.css で下の区画の写真を隠す
+  const [plan, setPlan] = useState<"a" | "b">(GROW_FILM.defaultPlan);
+  const PAGE = plan === "b";
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("plan");
+    if (q === "a" || q === "b") setPlan(q);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("plan-b", PAGE);
+  }, [PAGE]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -176,7 +187,7 @@ export default function GrowFilm() {
       for (const f of cache.values()) free(f);
       cache.clear();
     };
-  }, []);
+  }, [PAGE]);
 
   const shown = PAGE ? HERO_I : chapter;
   const cur = GROW_FILM.chapters[shown];
@@ -358,6 +369,20 @@ export default function GrowFilm() {
         )}
       </div>
     </section>
+    {/* 見比べ用の切り替え(lib/film.ts の planSwitch)。押すと ?plan=a / ?plan=b で読み直す */}
+    {GROW_FILM.planSwitch && (
+      <div className="fixed bottom-4 left-4 z-[60] flex rounded-full bg-black/60 backdrop-blur p-1 text-sm text-white border border-white/20">
+        {(["a", "b"] as const).map((p) => (
+          <a
+            key={p}
+            href={`?plan=${p}`}
+            className={`min-h-9 px-3 inline-flex items-center rounded-full ${plan === p ? "bg-white text-black font-bold" : "text-white/80 hover:text-white"}`}
+          >
+            {p === "a" ? "A案" : "B案"}
+          </a>
+        ))}
+      </div>
+    )}
     </>
   );
 }

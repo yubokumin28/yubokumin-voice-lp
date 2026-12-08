@@ -54,8 +54,9 @@ export default function Home() {
       {/* Hero 区画は 2026-12-08 に外した(旦那様「下の Hero を消す」)。同じ中身は映画の最後の章(lib/film.ts の hero)に出る */}
 
       {/* ===== Benefits ===== */}
-      {/* 試作B: 下の区画は背景写真を外し、白い薄幕だけ残す(後ろにページ全体の映画が透ける) */}
+      {/* 見比べ(2026-12-08): 背景写真は plan-photo。B案(html.plan-b)では globals.css で隠し、後ろのページ全体の映画を透かす */}
       <section id="benefits" className="relative overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
+        <div className="plan-photo absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/bg-ocean.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(253,251,246,.90) 0%, rgba(238,250,248,.78) 50%, rgba(253,251,246,.92) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,1100px)]">
           <div className="max-w-[640px] mb-14 reveal ml-auto text-right">
@@ -86,6 +87,7 @@ export default function Home() {
 
       {/* ===== How it works ===== */}
       <section id="how" className="relative isolate overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
+        <div className="plan-photo absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/bg-shore.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(250,245,234,.88) 0%, rgba(238,250,248,.80) 55%, rgba(250,245,234,.9) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,1100px)]">
           <div className="max-w-[640px] mb-14 reveal">
@@ -111,6 +113,7 @@ export default function Home() {
 
       {/* ===== Voice waveform ===== */}
       <section id="live" className="relative py-[clamp(5rem,3rem+8vw,10rem)] overflow-hidden">
+        <div className="plan-photo absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/bg-ocean.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(253,251,246,.92) 0%, rgba(238,250,248,.80) 50%, rgba(253,251,246,.93) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,900px)] text-center">
           <span className="eyebrow text-lagoon-600 reveal">Live</span>
@@ -130,7 +133,7 @@ export default function Home() {
       {/* ===== Screenshot ===== */}
       <section className="relative isolate overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
         {/* 背景の映画にかぶせる白い薄幕(ほかの区画とそろえる) */}
-        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(253,251,246,.92) 0%, rgba(238,250,248,.82) 50%, rgba(253,251,246,.92) 100%)" }} />
+        <div className="plan-b-only absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(253,251,246,.92) 0%, rgba(238,250,248,.82) 50%, rgba(253,251,246,.92) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,1180px)] text-center">
           <span className="eyebrow text-lagoon-600 reveal">Screenshot</span>
           <h2 className="display-1 text-[clamp(1.9rem,1.4rem+2.4vw,3.2rem)] mt-2 mb-10 reveal">これが、実際の画面。</h2>
@@ -156,6 +159,7 @@ export default function Home() {
 
       {/* ===== Learning depth (育つ辞書のしくみ) ===== */}
       <section id="learn" className="relative overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
+        <div className="plan-photo absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/bg-shore.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(253,251,246,.91) 0%, rgba(238,250,248,.80) 50%, rgba(253,251,246,.92) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,1100px)] relative">
           {/* 辞書を指さすあざらし(見出しの右。スマホは見出しの上に小さく) */}
@@ -184,6 +188,7 @@ export default function Home() {
 
       {/* ===== Testimonials ===== */}
       <section id="testi" className="relative isolate overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
+        <div className="plan-photo absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/bg-sand.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(238,250,248,.82) 0%, rgba(250,245,234,.80) 50%, rgba(253,251,246,.88) 100%)" }} />
         <div className="mx-auto w-[min(100%-2rem,1100px)]">
           <div className="text-center mb-14 reveal">
@@ -240,6 +245,7 @@ export default function Home() {
 
       {/* ===== CTA ===== */}
       <section id="cta" className="relative isolate min-h-[92svh] flex flex-col items-center justify-center text-center overflow-hidden text-white">
+        <div className="plan-photo absolute inset-0 -z-10 bg-lagoon-900 bg-cover bg-center" style={{ backgroundImage: "url(img/cta-underwater.jpg)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "radial-gradient(135% 100% at 50% 6%, rgba(7,59,76,.12) 0%, rgba(7,59,76,.48) 46%, rgba(6,36,68,.86) 100%)" }} />
         <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, transparent 55%, rgba(6,36,68,.55) 100%)" }} />
         {/* 「こっちだよ」と案内するあざらし(白背景の絵なので丸窓に収める) */}
