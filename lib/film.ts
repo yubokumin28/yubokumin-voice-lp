@@ -17,6 +17,26 @@ export const GROW_FILM = {
     { from: 274, to: 382, eyebrow: "声が文章に", title: "声が、そのまま文章に。", body: "考えた速さのまま、言葉を残せる。" },
     { from: 406, to: 514, eyebrow: "育つ辞書", title: "使うほど、あなたの言葉に。", body: "使うほど、あなたの言葉づかいに育っていく。" },
     { from: 538, to: 646, eyebrow: "浮いた時間で", title: "空いた時間で、好きな場所へ。", body: "完全ローカル。月額もトークン消費もゼロ。" },
-    { from: 670, to: 809, eyebrow: "Grow Voice", title: "さあ、話してみよう。", body: "Windows / Mac 対応 ・ アカウント登録不要 ・ ずっと無料", cta: true },
+    // 最後の章は LP の Hero 区画(app/page.tsx の id="hero")と同じ中身を出す(2026-12-08 旦那様)
+    { from: 670, to: 809, eyebrow: "Voice Input Tool ・ 音声入力ツール", title: "Grow Voice", body: "", hero: true },
   ],
+  // 最後の章(hero: true)の中身。Hero 区画の文言と同じにそろえる
+  hero: {
+    kana: "グロウ ボイス",
+    subAccent: "成長する",
+    sub: "音声入力ツール",
+    lines: [
+      { accent: "Grow Voice", text: " は、話すだけの音声入力ツール。" },
+      { text: "押して話せば、整った文章がそのまま入る。" },
+      { text: "使うほど、あなたの言葉づかいに育っていく。" },
+      { strong: "完全ローカル。月額もトークン消費もゼロ。" },
+    ],
+    note: "Windows / Mac 対応 ・ アカウント登録不要 ・ ずっと無料",
+    peek: { label: "押した先で、声が文章に変わる瞬間を体験", href: "/download" },
+    stats: [
+      { n: "¥0", l: "月額・トークン0" },
+      { n: "100%", l: "ローカル動作" },
+      { n: "∞", l: "使うほど成長" },
+    ],
+  },
 } as const;
