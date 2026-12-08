@@ -8,7 +8,7 @@ export const GROW_FILM = {
   heightVh: 520, // 映画の区画の高さ。大きいほどゆっくり進む
   label: "Grow Voice の映画",
   skip: "説明へ進む",
-  skipHref: "#hero",
+  skipHref: "#benefits", // 下の Hero 区画を外したので、映画の次の区画(特長)へ飛ぶ
   ctaPrimary: { label: "無料で使う", href: "/download" },
   ctaSecondary: { label: "仕組みを見る", href: "#how" },
   chapters: [
@@ -17,7 +17,7 @@ export const GROW_FILM = {
     { from: 274, to: 382, eyebrow: "声が文章に", title: "声が、そのまま文章に。", body: "考えた速さのまま、言葉を残せる。" },
     { from: 406, to: 514, eyebrow: "育つ辞書", title: "使うほど、あなたの言葉に。", body: "使うほど、あなたの言葉づかいに育っていく。" },
     { from: 538, to: 646, eyebrow: "浮いた時間で", title: "空いた時間で、好きな場所へ。", body: "完全ローカル。月額もトークン消費もゼロ。" },
-    // 最後の章は LP の Hero 区画(app/page.tsx の id="hero")と同じ中身を出す(2026-12-08 旦那様)
+    // 最後の章は元の Hero 区画と同じ中身を出す(2026-12-08 旦那様。下の Hero 区画は同じ日に外した)
     { from: 670, to: 809, eyebrow: "Voice Input Tool ・ 音声入力ツール", title: "Grow Voice", body: "", hero: true },
   ],
   // 最後の章(hero: true)の中身。Hero 区画の文言と同じにそろえる

@@ -72,7 +72,8 @@ export default function ScrollScene() {
           onEnterBack: () => { pose && animateTo(pose); opts.onEnterBack?.(); },
         }));
       };
-      triggers.push(ScrollTrigger.create({ trigger: "#hero", start: "top top", end: "bottom 60%",
+      // 2026-12-08 Hero 区画を外したので、冒頭の映画(#film)を合図にする
+      triggers.push(ScrollTrigger.create({ trigger: "#film", start: "top top", end: "bottom 60%",
         onEnterBack: () => { animateTo(POSE.hero); fade(1); } }));
       mk("#benefits", POSE.benefits, { onEnter: () => fade(1) });
       mk("#how", POSE.how);
