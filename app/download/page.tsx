@@ -1,16 +1,38 @@
 import type { Metadata } from "next";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
-import { ShareButtons } from "@/components/ShareButtons";
 import { PromptCopyBlocks } from "@/components/PromptCopyBlocks";
 import { ViewCounter } from "@/components/ViewCounter";
+import DlPressFilm from "@/components/DlPressFilm";
+
+// ダウンロードの入口(冒頭と最後の2か所で同じものを出す。版を上げたらここだけ直す)
+const DL = {
+  win: "/downloads/GrowVoice-Windows-v1.1.7.zip",
+  mac: "/downloads/GrowVoice-macOS-v1.1.7.zip",
+};
+
+function DlButtons() {
+  return (
+    <div className="text-center">
+      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={DL.win} download className="btn-3d inline-flex items-center justify-center gap-2 min-h-14 rounded-2xl px-7 text-base font-bold text-white bg-lagoon-600 hover:bg-lagoon-500">
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm0 12.8 7.4 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7Zm0-15.7v7.2H21V3l-9.6 1.2Z" /></svg>
+          Windows 版をダウンロード
+        </a>
+        <a href={DL.mac} download className="btn-3d inline-flex items-center justify-center gap-2 min-h-14 rounded-2xl px-7 text-base font-bold text-white bg-lagoon-600 hover:bg-lagoon-500">
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.9-1.4-.1-2.8.8-3.5.8s-1.9-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3ZM14.3 5.7c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3Z" /></svg>
+          Mac 版をダウンロード(Beta)
+        </a>
+      </div>
+      <p className="mt-5 text-sm font-bold text-ink-soft [word-break:auto-phrase]">月額0円・ずっと無料 ・ 登録不要 ・ <wbr />やめる時はフォルダを消すだけ</p>
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "ダウンロード — Grow Voice（グロウボイス）",
   description:
-    "声で話すだけで整った文章がそのままカーソルに入る、無料の音声入力ツール Grow Voice。個人でコツコツ作っています。気に入ったらリベシティでひと言つぶやいてもらえると嬉しいです。",
+    "声で話すだけで整った文章がそのままカーソルに入る、無料の音声入力ツール Grow Voice。個人でコツコツ作っています。",
 };
-
-const LIBECITY_URL = "https://libecity.com/user_profile/c0bL05vIXaYL1a2dpMrWYBSbGEI3";
 
 export default function DownloadPage() {
   return (
@@ -24,18 +46,20 @@ export default function DownloadPage() {
 
       <div className="mx-auto w-[min(100%-2rem,820px)] py-[clamp(3.5rem,2rem+8vw,7rem)]">
         {/* 戻る */}
-        <a href="/" className="inline-flex items-center gap-2 text-sm font-bold text-lagoon-700 hover:text-lagoon-500 mb-8">
+        <a href="/" className="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-lagoon-700 hover:text-lagoon-500 mb-6">
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
           Grow Voice トップへ
         </a>
 
         {/* ① はじめまして */}
         <section className="mb-8">
-          <div className="text-center mb-6">
-            <img src="/img/seal-hero.webp" alt="あざらしの遊牧民" className="w-44 h-44 md:w-52 md:h-52 mx-auto rounded-[28px] object-cover bg-white border-2 border-white shadow-[0_18px_50px_rgba(7,59,76,.22)] mb-4" />
+          <div className="text-center mb-8">
             <div className="eyebrow text-lagoon-600">🦭 個人でツールを作っています ｜ 遊牧民</div>
-            <h1 className="font-display font-bold text-[clamp(1.7rem,1.2rem+2.2vw,2.7rem)] leading-tight mt-1">「書く」を、声でラクに。</h1>
-            <div className="mt-3"><ViewCounter /></div>
+            <h1 className="font-display font-bold text-[clamp(1.9rem,1.3rem+2.6vw,3rem)] leading-tight mt-1 mb-6">「書く」を、<br className="sm:hidden" />声でラクに。</h1>
+            {/* 2026-12-08 旦那様: 冒頭の絵を「遊牧民くんが3Dのダウンロードボタンを押す」動画に(LTX + 3Dの板) */}
+            <DlPressFilm />
+            <div className="mt-8"><DlButtons /></div>
+            <div className="mt-4"><ViewCounter /></div>
           </div>
           <div className="space-y-4 text-ink-soft leading-relaxed text-[1.02rem]">
             <p className="text-[1.12rem] font-bold text-ink">
@@ -67,35 +91,7 @@ export default function DownloadPage() {
           </div>
         </LiquidGlassCard>
 
-        {/* ③ 拡散のお願い（主役） */}
-        <div className="relative rounded-[26px] overflow-hidden mb-7 shadow-[0_20px_60px_rgba(7,59,76,.2)]">
-          <div className="absolute inset-0 bg-gradient-to-br from-lagoon-700 via-lagoon-600 to-lagoon-800" />
-          <div className="relative p-7 md:p-10 text-center text-white">
-            <div className="text-4xl mb-3">📣</div>
-            <p className="peek-badge inline-block rounded-full bg-sun text-lagoon-900 font-display font-bold text-[clamp(1.05rem,.9rem+.8vw,1.45rem)] px-7 py-2.5 mb-5 shadow-[0_12px_36px_rgba(255,200,87,.5)]">
-              ＼ ここが、いちばんのお願いです ／
-            </p>
-            <h2 className="font-display font-bold text-2xl md:text-3xl mb-3">気に入ったら、リベシティで<br className="md:hidden" />ひと言つぶやいてください。</h2>
-            <p className="text-lagoon-100 leading-relaxed mb-6">
-              料金も登録もいりません。<br className="sm:hidden" />
-              あなたの<strong className="text-white">ひと言</strong>が、次の道具を作る燃料になります。
-            </p>
-
-            <ShareButtons />
-
-            <div className="mt-7 pt-6 border-t border-white/15">
-              <p className="text-sm text-lagoon-100 mb-3">フォローしてくれたら、新しい道具をリベシティでお知らせします。</p>
-              <a href={LIBECITY_URL} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-br from-coral to-coral-dark ring-1 ring-white/20 hover:scale-[1.03] transition-all">
-                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87m0 0a4 4 0 1 1 6 0M16 7a3 3 0 1 1-3.5 4.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                <span>遊牧民のプロフィール(リベシティ)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* つなぎ */}
-        <p className="text-center text-sm font-bold text-lagoon-700 mb-4">⬇ つぶやいてくれたら最高! その下から、無料でダウンロードできます</p>
+        {/* ③ 拡散のお願い(リベシティでつぶやく)は 2026-12-08 旦那様「この部分いらない」で外した */}
 
         {/* ④ ツールを試す（3パターンから選ぶ） */}
         <LiquidGlassCard className="!bg-white/70 p-6 md:p-8">
@@ -121,12 +117,12 @@ export default function DownloadPage() {
                 <li>・グラフィックボードは<strong className="text-ink">なくても動きます</strong>(待ち時間は下の推奨スペック参照)</li>
                 <li>・あれば自動で高速モードに</li>
               </ul>
-              <a href="/downloads/GrowVoice-Windows-v1.1.7.zip" download
-                className="btn-glint inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-white bg-lagoon-700 hover:bg-lagoon-800 transition-colors">
+              <a href={DL.win} download
+                className="btn-3d inline-flex items-center justify-center gap-1.5 min-h-12 rounded-2xl px-4 text-sm font-bold text-white bg-lagoon-600 hover:bg-lagoon-500">
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor"><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm0 12.8 7.4 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7Zm0-15.7v7.2H21V3l-9.6 1.2Z" /></svg>
                 Windows 版をダウンロード
               </a>
-              <p className="text-[11px] text-ink-mute text-center mt-2">約1.5MB(初回起動時に部品を自動取得)</p>
+              <p className="text-sm text-ink-mute text-center mt-2">約1.5MB(初回起動時に部品を自動取得)</p>
             </div>
 
             {/* Mac */}
@@ -140,17 +136,17 @@ export default function DownloadPage() {
                 <li>・初回だけ<strong className="text-ink">右クリック → 開く</strong></li>
                 <li>・<strong className="text-ink">お試し版(Beta)</strong>です</li>
               </ul>
-              <a href="/downloads/GrowVoice-macOS-v1.1.7.zip" download
-                className="btn-glint inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-white bg-ink hover:opacity-90 transition-opacity">
+              <a href={DL.mac} download
+                className="btn-3d inline-flex items-center justify-center gap-1.5 min-h-12 rounded-2xl px-4 text-sm font-bold text-white bg-lagoon-600 hover:bg-lagoon-500">
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.9-1.4-.1-2.8.8-3.5.8s-1.9-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3ZM14.3 5.7c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3Z" /></svg>
                 Mac 版をダウンロード
               </a>
-              <p className="text-[11px] text-ink-mute text-center mt-2">約1.5MB(初回セットアップ時に部品を自動取得)</p>
+              <p className="text-sm text-ink-mute text-center mt-2">約1.5MB(初回セットアップ時に部品を自動取得)</p>
             </div>
           </div>
 
           {/* 共通の補足 */}
-          <div className="mt-6 pt-5 border-t border-lagoon-200/70 space-y-2 text-xs text-ink-mute leading-relaxed">
+          <div className="mt-6 pt-5 border-t border-lagoon-200/70 space-y-2 text-sm text-ink-mute leading-relaxed">
             <p>
               <strong className="text-ink-soft">選ぶ必要はありません:</strong> 起動したときにメモリ・CPU・グラフィックボードの有無を測って、
               4段階(軽さ優先 / 標準 / 精度優先 / GPU高速)から自動で選びます。あとから設定画面で手動に変えることもできます。
@@ -182,7 +178,7 @@ export default function DownloadPage() {
             自分のパソコンに合わせた調整や、好みの改良をお願いできます。プログラムが読めなくても大丈夫です。
           </p>
           <PromptCopyBlocks />
-          <p className="text-xs text-ink-mute leading-relaxed mt-4">
+          <p className="text-sm text-ink-mute leading-relaxed mt-4">
             使い方: ZIP を解凍したフォルダで Claude Code(または Codex)を開き、「コピー」を押した文をそのまま貼って Enter。
             改良したものを配り直すのも自由です(Moonshine エンジン部分は同梱の NOTICE_moonshine.txt の条件に従ってください)。
           </p>
@@ -201,7 +197,7 @@ export default function DownloadPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="text-xs text-ink-mute border-b border-lagoon-200/70">
+                <tr className="text-sm text-ink-mute border-b border-lagoon-200/70">
                   <th className="py-2 pr-3 font-bold">パソコン</th>
                   <th className="py-2 pr-3 font-bold">待ち時間</th>
                   <th className="py-2 font-bold">精度</th>
@@ -211,7 +207,7 @@ export default function DownloadPage() {
                 <tr className="border-b border-lagoon-200/50 bg-lagoon-50/60">
                   <td className="py-3 pr-3 align-top">
                     <div className="font-bold text-ink">◎ おすすめ: NVIDIA グラフィックボード搭載 Windows</div>
-                    <div className="text-xs text-ink-mute">GeForce GTX 1650 以上(VRAM 4GB〜)。ゲーミングノートやクリエイター向けノートも含む</div>
+                    <div className="text-sm text-ink-mute">GeForce GTX 1650 以上(VRAM 4GB〜)。ゲーミングノートやクリエイター向けノートも含む</div>
                   </td>
                   <td className="py-3 pr-3 align-top font-bold text-lagoon-700">約 0.3 秒</td>
                   <td className="py-3 align-top">最高(large-v3-turbo)</td>
@@ -219,7 +215,7 @@ export default function DownloadPage() {
                 <tr className="border-b border-lagoon-200/50">
                   <td className="py-3 pr-3 align-top">
                     <div className="font-bold text-ink">○ Apple Silicon Mac(M1〜M4)</div>
-                    <div className="text-xs text-ink-mute">お試し版(Beta)。速度・精度は検証中です</div>
+                    <div className="text-sm text-ink-mute">お試し版(Beta)。速度・精度は検証中です</div>
                   </td>
                   <td className="py-3 pr-3 align-top">検証中</td>
                   <td className="py-3 align-top">検証中</td>
@@ -227,19 +223,22 @@ export default function DownloadPage() {
                 <tr>
                   <td className="py-3 pr-3 align-top">
                     <div className="font-bold text-ink">△ グラフィックボードなしの Windows</div>
-                    <div className="text-xs text-ink-mute">メモリ 8GB 以上。一般的な事務用・薄型ノートはここ</div>
+                    <div className="text-sm text-ink-mute">メモリ 8GB 以上。一般的な事務用・薄型ノートはここ</div>
                   </td>
                   <td className="py-3 pr-3 align-top">
                     <span className="font-bold text-lagoon-700">約 0.5 秒</span>
-                    <span className="block text-xs text-ink-mute">v1.1.6 から(v1.1.3 以前は約 1〜3 秒)</span>
+                    <span className="block text-sm text-ink-mute">v1.1.6 から(v1.1.3 以前は約 1〜3 秒)</span>
                   </td>
-                  <td className="py-3 align-top">高め(Moonshine 日本語)<span className="block text-xs text-ink-mute">v1.1.3 以前は標準〜やや低め</span></td>
+                  <td className="py-3 align-top">高め(Moonshine 日本語)<span className="block text-sm text-ink-mute">v1.1.3 以前は標準〜やや低め</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div className="mt-5 pt-5 border-t border-lagoon-200/70 space-y-2 text-xs text-ink-mute leading-relaxed">
+          {/* 技術の理由と実測は、拾い読みの邪魔にならないよう折りたたむ(lp-score ④ 2026-12-08) */}
+          <details className="mt-5 pt-5 border-t border-lagoon-200/70 group">
+          <summary className="cursor-pointer min-h-11 flex items-center font-bold text-lagoon-700 text-sm">くわしい理由と実測を見る</summary>
+          <div className="mt-3 space-y-2 text-sm text-ink-mute leading-relaxed">
             <p>
               <strong className="text-ink-soft">なぜグラフィックボードなしだと待つのか:</strong>
               中の音声認識エンジン(Whisper)は、<strong className="text-ink-soft">どんなに短い発話でも音声を必ず 30 秒の枠に引き伸ばして処理する</strong>構造です。
@@ -259,9 +258,16 @@ export default function DownloadPage() {
               例文 10 文の読み上げで文字誤り率 1.0%。Powered by Moonshine AI。
             </p>
           </div>
+          </details>
         </LiquidGlassCard>
 
-        <p className="text-center text-xs text-ink-mute mt-10">© 2026 Yubokumin Lab ・ 建設 × AI自動化を、ひとりで。海の向こうから。</p>
+        {/* 最後にもう一度、同じダウンロードの入口 */}
+        <section className="mt-10 text-center">
+          <h2 className="font-display font-bold text-2xl md:text-[1.7rem] mb-6">さっそく、声で書いてみる。</h2>
+          <DlButtons />
+        </section>
+
+        <p className="text-center text-sm text-ink-mute mt-10">© 2026 Yubokumin Lab ・ 建設 × AI自動化を、ひとりで。海の向こうから。</p>
       </div>
     </main>
   );

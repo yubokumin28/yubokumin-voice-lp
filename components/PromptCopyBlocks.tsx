@@ -42,7 +42,7 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={copy}
-      className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white bg-lagoon-700 hover:bg-lagoon-800 transition-colors"
+      className="shrink-0 inline-flex items-center gap-1.5 min-h-11 rounded-full px-4 text-sm font-bold text-white bg-lagoon-700 hover:bg-lagoon-800 transition-colors"
     >
       {ok ? "✓ コピーしました" : "コピー"}
     </button>
@@ -58,7 +58,7 @@ export function PromptCopyBlocks() {
             <div className="font-bold text-ink text-sm">{p.title}</div>
             <CopyButton text={p.body} />
           </div>
-          <pre className="whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-ink-soft bg-sand-50 rounded-lg p-3 border border-lagoon-100">{p.body}</pre>
+          <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-ink-soft bg-sand-50 rounded-lg p-3 border border-lagoon-100">{p.body}</pre>
         </div>
       ))}
     </div>

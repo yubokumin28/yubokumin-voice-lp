@@ -12,7 +12,7 @@ const config: Config = {
         sand:   { 50:"#fdfbf6",100:"#faf5ea",200:"#f3e9d6",300:"#e9d9bd",400:"#d9c29a" },
         coral:  { DEFAULT:"#ff7a59", dark:"#f0603d" },
         sun:    "#ffc857",
-        ink:    { DEFAULT:"#0c2b33", soft:"#3c5b62", mute:"#6f8a90" },
+        ink:    { DEFAULT:"#0c2b33", soft:"#3c5b62", mute:"#4f6a70" }, // mute は 2026-12-08 に #6f8a90 から濃くした(白地で 4.5:1 未満だったため。lp-score ⑤)
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
