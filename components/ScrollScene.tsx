@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import Orb3D from "./Orb3D";
 
+const SHOW_ORB = false;
+
 /** ピン留めした1つの3Dオーブが、各セクションをスクロールで移動する（動画と同じ手法） */
 export default function ScrollScene() {
   const groupRef = useRef<THREE.Group>(null);
@@ -70,7 +72,8 @@ export default function ScrollScene() {
           onEnterBack: () => { pose && animateTo(pose); opts.onEnterBack?.(); },
         }));
       };
-      triggers.push(ScrollTrigger.create({ trigger: "#hero", start: "top top", end: "bottom 60%",
+      // 2026-12-08 Hero 区画を外したので、冒頭の映画(#film)を合図にする
+      triggers.push(ScrollTrigger.create({ trigger: "#film", start: "top top", end: "bottom 60%",
         onEnterBack: () => { animateTo(POSE.hero); fade(1); } }));
       mk("#benefits", POSE.benefits, { onEnter: () => fade(1) });
       mk("#how", POSE.how);
@@ -105,7 +108,8 @@ export default function ScrollScene() {
     };
   }, []);
 
-  if (!enabled) return null;
+  // 背景の映画に遊牧民くんが出るので、3Dのアザラシは出さない(2026-12-08 試作。なめらかスクロールの Lenis は上で動かし続ける)
+  if (!enabled || !SHOW_ORB) return null;
 
   return (
     <div ref={wrapRef} className="orb-canvas" id="orbCanvas" aria-hidden="true">

@@ -1,0 +1,8 @@
+.env*
+node_modules
+.next
+out
+_資料
+_preview_shots
+*.bat
+★このフォルダの説明.txt

@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { VoiceWave } from "@/components/ui/VoiceWave";
+import GrowFilm from "@/components/GrowFilm";
 
 const ScrollScene = dynamic(() => import("@/components/ScrollScene"), { ssr: false });
-const SealMobile = dynamic(() => import("@/components/SealMobile"), { ssr: false });
 
 export default function Home() {
   // スクショ拡大表示(ライトボックス)。nullなら閉じている
@@ -35,7 +35,7 @@ export default function Home() {
       {/* ===== Nav ===== */}
       <header className="fixed top-0 inset-x-0 z-50 h-[68px] flex items-center">
         <div className="mx-auto w-[min(100%-2rem,1200px)] flex items-center justify-between rounded-full px-4 py-2 bg-white/55 backdrop-blur-xl border border-white/60 shadow-[0_8px_24px_rgba(7,59,76,.10)] mt-3">
-          <a href="#hero" className="flex items-center gap-2 font-display font-bold text-ink">
+          <a href="#film" className="flex items-center gap-2 font-display font-bold text-ink">
             <img src="img/seal-logo.jpg" alt="" className="w-9 h-9 rounded-full object-cover border border-white/70" />
             <span>Grow Voice<span className="block text-[10px] font-latin tracking-[.18em] text-lagoon-600">グロウボイス</span></span>
           </a>
@@ -48,51 +48,10 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ===== Hero ===== */}
-      <section id="hero" className="relative min-h-[100svh] flex items-center text-white overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(img/hero-bg.jpg)" }} />
-        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(95deg, rgba(7,59,76,.72) 0%, rgba(7,59,76,.42) 38%, rgba(7,59,76,.05) 62%, transparent 78%), linear-gradient(0deg, rgba(7,59,76,.5), transparent 35%)" }} />
-        <div className="mx-auto w-[min(100%-2rem,1200px)] pt-[68px]">
-          <span className="eyebrow text-lagoon-200 block">Voice Input Tool ・ 音声入力ツール</span>
-          {/* ツール名を最大表示(ブランド最優先) */}
-          <h1 className="font-latin font-extrabold tracking-tight leading-none text-white mt-3 text-[clamp(3rem,1.8rem+7vw,7rem)]">
-            Grow <span className="bg-gradient-to-br from-sun via-[#ff9b76] to-coral bg-clip-text text-transparent">Voice</span>
-          </h1>
-          <span className="text-lagoon-100 tracking-[.14em] mt-2 block text-[clamp(.95rem,.78rem+.45vw,1.2rem)]">グロウ ボイス</span>
-          {/* サブタイトル(アザラシの視線の先) */}
-          <p id="hero-sub" className="display-1 text-white mt-4 mb-5 text-[clamp(1.55rem,1rem+2.8vw,3.1rem)]">
-            <span className="bg-gradient-to-br from-sun via-[#ff9b76] to-coral bg-clip-text text-transparent">成長する</span>音声入力ツール
-          </p>
-          {/* 背景写真に溶けないよう白文字+影。1文=1行で、途中で切らない(短文化+列幅を広げる) */}
-          <div className="max-w-[34rem] text-white text-[clamp(1rem,.9rem+.5vw,1.28rem)] leading-relaxed space-y-2.5 [text-shadow:0_2px_12px_rgba(4,24,44,.72)] [text-wrap:pretty]">
-            <p><strong className="text-sun">Grow Voice</strong> は、話すだけの音声入力ツール。</p>
-            <p>押して話せば、整った文章がそのまま入る。</p>
-            <p>使うほど、あなたの言葉づかいに育っていく。</p>
-            <p><strong className="text-sun">完全ローカル。月額もトークン消費もゼロ。</strong></p>
-          </div>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <GlassButton href="/download" primary className="text-lg !px-8 !py-4">
-              無料で使う
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </GlassButton>
-            <GlassButton href="#how" className="text-lg !px-8 !py-4 !text-white !bg-white/15 !border-white/35">仕組みを見る</GlassButton>
-          </div>
-          {/* クリック前の不安を消す一言 */}
-          <p className="mt-3 text-sm text-lagoon-100/90">Windows / Mac 対応 ・ アカウント登録不要 ・ ずっと無料</p>
-          <a href="/download" className="peek-badge group mt-6 inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/30 backdrop-blur-md px-4 py-2 text-sm text-lagoon-100 hover:bg-white/20 transition-colors">
-            <span className="text-base">👀</span>
-            <span>押した先で、声が文章に変わる瞬間を体験</span>
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <div className="flex gap-x-10 gap-y-6 mt-12 flex-wrap items-end">
-            {[["¥0", "月額・トークン0"], ["100%", "ローカル動作"], ["∞", "使うほど成長"]].map(([n, l]) => (
-              <div key={l}><div className="font-latin font-extrabold text-sun leading-none text-[clamp(1.6rem,1.1rem+2.5vw,3.25rem)]">{n}</div><div className="text-xs text-lagoon-200 tracking-wider mt-1">{l}</div></div>
-            ))}
-          </div>
-          {/* スマホだけ: 文章の下に小さなアザラシ(流し込みなので文字と重ならない) */}
-          <SealMobile />
-        </div>
-      </section>
+      {/* ===== 冒頭の映画(遊牧民くん・6場面。スクロールで進む) ===== */}
+      <GrowFilm />
+
+      {/* Hero 区画は 2026-12-08 に外した(旦那様「下の Hero を消す」)。同じ中身は映画の最後の章(lib/film.ts の hero)に出る */}
 
       {/* ===== Benefits ===== */}
       <section id="benefits" className="relative overflow-hidden py-[clamp(5rem,3rem+8vw,10rem)]">
