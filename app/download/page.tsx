@@ -10,10 +10,10 @@ const DL = {
   mac: "/downloads/GrowVoice-macOS-v1.1.7.zip",
 };
 
-function DlButtons() {
+function DlButtons({ inFilm = false }: { inFilm?: boolean }) {
   return (
-    <div className="text-center">
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+    <div className={`text-center ${inFilm ? "dl-film-btns" : ""}`}>
+      <div className={`flex ${inFilm ? "flex-col sm:flex-row gap-3 sm:gap-6" : "flex-col sm:flex-row gap-4"} justify-center`}>
         <a href={DL.win} download className="btn-3d inline-flex items-center justify-center gap-2 min-h-14 rounded-2xl px-7 text-base font-bold text-white bg-lagoon-600 hover:bg-lagoon-500">
           <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden><path d="M3 5.6 10.4 4.5v7.1H3V5.6Zm0 12.8 7.4 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7Zm0-15.7v7.2H21V3l-9.6 1.2Z" /></svg>
           Windows 版をダウンロード
@@ -23,7 +23,7 @@ function DlButtons() {
           Mac 版をダウンロード(Beta)
         </a>
       </div>
-      <p className="mt-5 text-sm font-bold text-ink-soft [word-break:auto-phrase]">月額0円・ずっと無料 ・ 登録不要 ・ <wbr />やめる時はフォルダを消すだけ</p>
+      {!inFilm && <p className="mt-5 text-sm font-bold text-ink-soft [word-break:auto-phrase]">月額0円・ずっと無料 ・ 登録不要 ・ <wbr />やめる時はフォルダを消すだけ</p>}
     </div>
   );
 }
@@ -50,14 +50,12 @@ export default function DownloadPage() {
         Grow Voice トップへ
       </a>
 
-      {/* 2026-12-08 旦那様: 冒頭は全画面。スクロールに従って遊牧民くんが遠くから車で近づき、目の前で止まるとダウンロードのボタン(LTX + 3Dの寄り) */}
+      {/* 2026-12-08 _04 旦那様: 冒頭は全画面。サングラスの遊牧民くんがオープンカーで近づき、最後は手の先に本物のダウンロードボタンが3Dで浮かぶ(LTX + 3Dスクロール) */}
       <DlDriveFilm
-        title={<>
-          <div className="eyebrow text-lagoon-700">🦭 個人でツールを作っています ｜ 遊牧民</div>
-          <h1 className="font-display font-bold text-[clamp(2rem,1.3rem+3vw,3.4rem)] leading-tight mt-1">「書く」を、<br className="sm:hidden" />声でラクに。</h1>
-        </>}
+        eyebrow={<div className="eyebrow text-lagoon-700">🦭 個人でツールを作っています ｜ 遊牧民</div>}
+        title={"「書く」を、\n声でラクに。"}
       >
-        <DlButtons />
+        <DlButtons inFilm />
       </DlDriveFilm>
 
       <div className="mx-auto w-[min(100%-2rem,820px)] py-[clamp(3.5rem,2rem+6vw,6rem)]">

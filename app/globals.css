@@ -25,10 +25,14 @@ body {
 html.plan-b .plan-photo { display: none; }
 html:not(.plan-b) .plan-b-only { display: none; }
 
-/* ダウンロードページ(2026-12-08): 動画の板はスマホでゆっくり浮かぶ(PC はマウスで傾く。DlPressFilm.tsx) */
-@keyframes dl-float { 0%,100% { transform: translateY(0) rotateX(2deg); } 50% { transform: translateY(-6px) rotateX(-1deg); } }
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) { .dl-card { animation: dl-float 6s ease-in-out infinite; } }
-/* 動画のボタンと同じ「押せる3Dのボタン」。下に厚みの影があり、押すと沈む */
+/* ダウンロードページの見出し: 1文字ずつ ぼかし→くっきりで浮かぶ(DlDriveFilm.tsx) */
+@keyframes dl-char-in { from { opacity: 0; filter: blur(10px); transform: translateY(.35em); } to { opacity: 1; filter: blur(0); transform: none; } }
+.dl-char { display: inline-block; animation: dl-char-in .7s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .dl-char { animation: none; } }
+/* 映画の中のボタン(くんの手の先)はガラスのように光る縁を足す */
+.dl-film-btns .btn-3d { box-shadow: 0 6px 0 #073b4c, 0 18px 40px rgba(7,59,76,.45), inset 0 2px 0 rgba(255,255,255,.55); }
+@media (max-width: 639px) { .dl-film-btns .btn-3d { padding-inline: .9rem; font-size: .82rem; gap: .35rem; } }
+/* 「押せる3Dのボタン」。下に厚みの影があり、押すと沈む */
 .btn-3d {
   position: relative; transform: translateY(0);
   box-shadow: 0 6px 0 #073b4c, 0 14px 24px rgba(7,59,76,.28);
