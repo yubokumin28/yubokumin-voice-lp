@@ -10,15 +10,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Frame = ImageBitmap | HTMLImageElement;
-const N = 151; // make_frames.py が出した枚数(作り直したら直す)
-const FILM_END = 0.8; // 読む位置のここまでで映画が最後のコマに着く
-const BTN_FROM = 0.7, BTN_TO = 0.92; // ボタンが浮き上がる読む位置の範囲
-// 絵の中のボタンの中心(コマの幅・高さに対する割合)。PC と スマホで別
-// 動画の最後のコマでは、くんの伸ばした手の先が PC のコマで約 (0.33, 0.55)。ボタンはその先の手前(少し下)に浮かべる
-const BTN_AT = { pc: { x: 0.4, y: 0.72 }, sp: { x: 0.5, y: 0.7 } };
+const N = 148; // make_frames.py が出した枚数(作り直したら直す)。sun_drive の0〜4.8秒+sun_reach(手を伸ばす所の作り直し)
+const FILM_END = 0.85; // 読む位置のここまでで映画が最後のコマに着く
+// ボタンは「映画のコマ」に合わせて飛び出す(くんの手が伸びきる所)。POP_Q = 飛び出し始めるコマの割合
+const POP_Q = 0.78, POP_LEN = 0.07, POP_GAP = 0.04; // 手が伸びきるのは動画の約7.8秒(9.9秒中) // 2つ目(Mac)は少し遅れて
+// ボタンは画面の中央(コマの幅・高さに対する割合)。飛び出す元 = くんの手の先(最後のコマで PC 約 (0.3, 0.5))
+const BTN_AT = { pc: { x: 0.5, y: 0.72 }, sp: { x: 0.5, y: 0.7 } };
+const HAND_AT = { pc: { x: 0.3, y: 0.5 }, sp: { x: 0.12, y: 0.5 } };
 const pad = (n: number) => String(n).padStart(4, "0");
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+// 行きすぎて戻る(ポンッと飛び出す)
+const easeOutBack = (t: number) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
 export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: ReactNode; title: string; children: ReactNode }) {
   const wrapRef = useRef<HTMLElement>(null);
@@ -39,6 +41,7 @@ export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: Rea
     const loading = new Set<number>();
     let current = 0, drawn = -1, raf = 0, alive = true, lastP = -1;
     let mx = 0, my = 0; // マウスの位置(-1〜1)。ボタンの傾きに使う
+    let handDx = 0, handDy = 0; // ボタンの中心から手の先までの差(px)
 
     const url = (i: number) => `/film-dl/${tall ? "sp" : "pc"}/f_${pad(i + 1)}.jpg`;
     const load = (i: number) => {
@@ -69,8 +72,13 @@ export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: Rea
       const at = tall ? BTN_AT.sp : BTN_AT.pc;
       const x = (w - fw * s) / 2 + at.x * fw * s;
       const y = (h - fh * s) / 2 + at.y * fh * s;
+      const yy = Math.min(y, h - (tall ? 150 : 80));
       btn.style.left = `${x}px`;
-      btn.style.top = `${Math.min(y, h - 70)}px`;
+      btn.style.top = `${yy}px`;
+      // 飛び出す元(手の先)までの差
+      const ha = tall ? HAND_AT.sp : HAND_AT.pc;
+      handDx = (w - fw * s) / 2 + ha.x * fw * s - x;
+      handDy = (h - fh * s) / 2 + ha.y * fh * s - yy;
     };
     const draw = (i: number) => {
       const k = nearest(i);
@@ -104,6 +112,7 @@ export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: Rea
     place();
 
     let tx = 0, ty = 0;
+    const pops = Array.from(btn.querySelectorAll<HTMLElement>(".dl-pop"));
     const tick = () => {
       if (!alive) return;
       const pr = progress();
@@ -113,20 +122,29 @@ export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: Rea
       for (let d = 0; d < 30; d++) { load(i + d); load(i - Math.floor(d / 3)); }
       draw(i);
       const q = current / (N - 1);
-      const b = easeOut(clamp((pr - BTN_FROM) / (BTN_TO - BTN_FROM)));
+      // ③ くんの手が伸びきるコマで、ボタンが手の先から1つずつ飛び出し、画面の中央に並ぶ
+      const t = pops.map((_, k) => clamp((q - POP_Q - k * POP_GAP) / POP_LEN));
+      const b = Math.min(...t, 1);
       if (!reduce) {
         // ② 近づくほど画面全体を手前へ(1.0→1.08)、最後はくんの手元へもう少し寄る(+0.04)
         const push = clamp((pr - FILM_END) / (1 - FILM_END)) * 0.04;
         stage.style.transform = `perspective(1200px) rotateX(${(1 - q) * 6}deg) scale(${1 + q * 0.08 + push})`;
-        // ③ ボタン: 奥(-900px)で寝た板 → 回りながら手前へ。着いたらマウスで少し傾く
+        // 着いたら PC はマウスで少し傾く
         tx += (b * -my * 8 - tx) * 0.1;
         ty += (b * mx * 10 - ty) * 0.1;
-        btn.style.transform =
-          `translate(-50%,-50%) perspective(900px) translate3d(0, ${(1 - b) * -60}px, ${(1 - b) * -900}px) rotateX(${(1 - b) * 70 + tx}deg) rotateY(${ty}deg) scale(${0.6 + b * 0.4})`;
+        btn.style.transform = `translate(-50%,-50%) perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg)`;
+        pops.forEach((el, k) => {
+          const e = easeOutBack(t[k]), r = 1 - clamp(e);
+          // 手の先(奥・小さい)から、回りながら手前へ飛び出す
+          el.style.transform =
+            `translate3d(${handDx * r}px, ${handDy * r}px, ${-500 * r}px) rotateY(${(k ? 1 : -1) * 35 * r}deg) rotateX(${30 * r}deg) scale(${0.15 + 0.85 * e})`;
+          el.style.opacity = String(clamp(t[k] * 4));
+        });
       } else {
         btn.style.transform = "translate(-50%,-50%)";
+        pops.forEach((el, k) => { el.style.opacity = t[k] > 0 ? "1" : "0"; });
       }
-      btn.style.opacity = String(reduce ? (pr > BTN_FROM ? 1 : 0) : clamp(b * 1.6));
+      btn.style.opacity = "1";
       btn.style.pointerEvents = b > 0.6 ? "auto" : "none";
       if (Math.abs(pr - lastP) > 0.01) { lastP = pr; setP(pr); }
       raf = requestAnimationFrame(tick);
@@ -141,7 +159,7 @@ export default function DlDriveFilm({ eyebrow, title, children }: { eyebrow: Rea
   }, []);
 
   const showTitle = p < 0.22;
-  const showNote = p > BTN_TO - 0.04;
+  const showNote = p > FILM_END;
 
   return (
     <section ref={wrapRef} aria-label="サングラスの遊牧民くんがオープンカーで来て、ダウンロードのボタンを押そうとする映画" className="relative bg-[#bfe6f5]" style={{ height: "420vh" }}>

@@ -30,7 +30,18 @@ html:not(.plan-b) .plan-b-only { display: none; }
 .dl-char { display: inline-block; animation: dl-char-in .7s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .dl-char { animation: none; } }
 /* 映画の中のボタン(くんの手の先)はガラスのように光る縁を足す */
-.dl-film-btns .btn-3d { box-shadow: 0 6px 0 #073b4c, 0 18px 40px rgba(7,59,76,.45), inset 0 2px 0 rgba(255,255,255,.55); }
+/* OS の色のボタン: Windows は青、Mac は黒(厚みの影もその色の濃い方) */
+.btn-3d.btn-win { background: linear-gradient(180deg, #1a8cff, #0067c0); box-shadow: 0 6px 0 #003e7a, 0 14px 24px rgba(0,62,122,.32); }
+.btn-3d.btn-win:hover { background: linear-gradient(180deg, #3d9eff, #0078d4); box-shadow: 0 8px 0 #003e7a, 0 18px 28px rgba(0,62,122,.34); }
+.btn-3d.btn-win:active { box-shadow: 0 1px 0 #003e7a, 0 4px 10px rgba(0,62,122,.3); }
+.btn-3d.btn-mac { background: linear-gradient(180deg, #4a4a4f, #1d1d1f); box-shadow: 0 6px 0 #000, 0 14px 24px rgba(0,0,0,.32); }
+.btn-3d.btn-mac:hover { background: linear-gradient(180deg, #5c5c62, #2c2c2e); box-shadow: 0 8px 0 #000, 0 18px 28px rgba(0,0,0,.34); }
+.btn-3d.btn-mac:active { box-shadow: 0 1px 0 #000, 0 4px 10px rgba(0,0,0,.3); }
+/* 映画の中のボタンはガラスのように光る縁を足す */
+.dl-film-btns > div { perspective: 900px; }
+.dl-film-btns .dl-pop { opacity: 0; will-change: transform; }
+.dl-film-btns .btn-3d { filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.dl-film-btns .btn-3d::after { content: ""; position: absolute; inset: 2px 8px auto; height: 40%; border-radius: 14px 14px 40% 40%; background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0)); pointer-events: none; }
 @media (max-width: 639px) { .dl-film-btns .btn-3d { padding-inline: .9rem; font-size: .82rem; gap: .35rem; } }
 /* 「押せる3Dのボタン」。下に厚みの影があり、押すと沈む */
 .btn-3d {
