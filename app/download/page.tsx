@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { PromptCopyBlocks } from "@/components/PromptCopyBlocks";
 import { ViewCounter } from "@/components/ViewCounter";
-import DlPressFilm from "@/components/DlPressFilm";
+import DlDriveFilm from "@/components/DlDriveFilm";
 
 // ダウンロードの入口(冒頭と最後の2か所で同じものを出す。版を上げたらここだけ直す)
 const DL = {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function DownloadPage() {
   return (
-    <main className="relative min-h-[100svh] text-ink overflow-hidden">
+    <main className="relative min-h-[100svh] text-ink [overflow-x:clip]">{/* hidden だと冒頭の映画の sticky が効かない */}
       {/* 夜明けの海＝独立への一歩 */}
       <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "url(/img/bg-dawn.jpg)" }} />
       <div
@@ -44,22 +44,27 @@ export default function DownloadPage() {
         style={{ background: "linear-gradient(180deg, rgba(253,251,246,.80) 0%, rgba(255,246,232,.85) 38%, rgba(253,251,246,.93) 100%)" }}
       />
 
-      <div className="mx-auto w-[min(100%-2rem,820px)] py-[clamp(3.5rem,2rem+8vw,7rem)]">
-        {/* 戻る */}
-        <a href="/" className="inline-flex items-center gap-2 min-h-11 text-sm font-bold text-lagoon-700 hover:text-lagoon-500 mb-6">
-          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-          Grow Voice トップへ
-        </a>
+      {/* 戻る(映画の上に重ねる) */}
+      <a href="/" className="absolute left-4 top-4 z-20 inline-flex items-center gap-2 min-h-11 rounded-full bg-white/80 backdrop-blur px-4 text-sm font-bold text-lagoon-700 hover:text-lagoon-500">
+        <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+        Grow Voice トップへ
+      </a>
 
+      {/* 2026-12-08 旦那様: 冒頭は全画面。スクロールに従って遊牧民くんが遠くから車で近づき、目の前で止まるとダウンロードのボタン(LTX + 3Dの寄り) */}
+      <DlDriveFilm
+        title={<>
+          <div className="eyebrow text-lagoon-700">🦭 個人でツールを作っています ｜ 遊牧民</div>
+          <h1 className="font-display font-bold text-[clamp(2rem,1.3rem+3vw,3.4rem)] leading-tight mt-1">「書く」を、<br className="sm:hidden" />声でラクに。</h1>
+        </>}
+      >
+        <DlButtons />
+      </DlDriveFilm>
+
+      <div className="mx-auto w-[min(100%-2rem,820px)] py-[clamp(3.5rem,2rem+6vw,6rem)]">
         {/* ① はじめまして */}
         <section className="mb-8">
           <div className="text-center mb-8">
-            <div className="eyebrow text-lagoon-600">🦭 個人でツールを作っています ｜ 遊牧民</div>
-            <h1 className="font-display font-bold text-[clamp(1.9rem,1.3rem+2.6vw,3rem)] leading-tight mt-1 mb-6">「書く」を、<br className="sm:hidden" />声でラクに。</h1>
-            {/* 2026-12-08 旦那様: 冒頭の絵を「遊牧民くんが3Dのダウンロードボタンを押す」動画に(LTX + 3Dの板) */}
-            <DlPressFilm />
-            <div className="mt-8"><DlButtons /></div>
-            <div className="mt-4"><ViewCounter /></div>
+            <ViewCounter />
           </div>
           <div className="space-y-4 text-ink-soft leading-relaxed text-[1.02rem]">
             <p className="text-[1.12rem] font-bold text-ink">
