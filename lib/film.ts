@@ -5,7 +5,10 @@ export const GROW_FILM = {
   frames: 810, // make_frames.py が出した枚数。場面を足したらここも直す
   pcDir: "film/pc",
   spDir: "film/sp",
-  heightVh: 520, // 映画の区画の高さ。大きいほどゆっくり進む
+  heightVh: 520, // 映画の区画の高さ。大きいほどゆっくり進む(layout が "section" の時だけ使う)
+  // "page" = ページ全体の背景で映画が進む。冒頭の1画面は Hero の文字だけ、下の区画は白い薄幕がかぶさる(試作B 2026-12-08)
+  // "section" = 冒頭の背の高い区画の中だけで映画が進み、章ごとに文字が替わる
+  layout: "page" as "page" | "section",
   label: "Grow Voice の映画",
   skip: "説明へ進む",
   skipHref: "#benefits", // 下の Hero 区画を外したので、映画の次の区画(特長)へ飛ぶ

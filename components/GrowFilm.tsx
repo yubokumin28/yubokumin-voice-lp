@@ -13,6 +13,9 @@ const pad = (n: number) => String(n).padStart(4, "0");
 const AHEAD = 60; // 先に読むコマ(約4秒)
 const BEHIND = 24; // 後ろに残すコマ
 const MAX_LOADING = 8;
+const PAGE = GROW_FILM.layout === "page";
+// page の時、冒頭の1画面に出し続ける章(Hero と同じ中身)
+const HERO_I = GROW_FILM.chapters.findIndex((c) => "hero" in c && c.hero);
 
 export default function GrowFilm() {
   const wrapRef = useRef<HTMLElement>(null);
@@ -119,13 +122,23 @@ export default function GrowFilm() {
       (window as unknown as { __film?: object }).__film = { set: tall ? "sp" : "pc", frame: i };
     };
 
+    // 読んだ割合(0〜1)。page はページ全体、section は映画の区画の中で測る
+    const progress = () => {
+      const vh = window.innerHeight;
+      if (PAGE) {
+        const total = Math.max(1, document.documentElement.scrollHeight - vh);
+        return Math.min(1, Math.max(0, window.scrollY / total));
+      }
+      const r = wrap.getBoundingClientRect();
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, wrap.offsetHeight - vh)));
+    };
+
     const tick = () => {
       if (!alive) return;
       const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight;
-      const inView = rect.bottom > 0 && rect.top < vh;
-      const total = Math.max(1, wrap.offsetHeight - vh);
-      const p = Math.min(1, Math.max(0, -rect.top / total));
+      const inView = PAGE || (rect.bottom > 0 && rect.top < vh);
+      const p = progress();
       const target = p * (N - 1);
       current = reduce ? target : current + (target - current) * 0.14;
       if (Math.abs(target - current) < 0.02) current = target;
@@ -153,9 +166,8 @@ export default function GrowFilm() {
     const jump = new URLSearchParams(window.location.search).get("jump");
     if (jump) {
       window.scrollTo(0, Number(jump));
-      const r = wrap.getBoundingClientRect();
-      current = Math.min(1, Math.max(0, -r.top / Math.max(1, wrap.offsetHeight - window.innerHeight))) * (N - 1);
     }
+    current = progress() * (N - 1);
     raf = requestAnimationFrame(tick);
     return () => {
       alive = false;
@@ -166,27 +178,37 @@ export default function GrowFilm() {
     };
   }, []);
 
-  const cur = GROW_FILM.chapters[chapter];
+  const shown = PAGE ? HERO_I : chapter;
+  const cur = GROW_FILM.chapters[shown];
   const isHero = !!cur && "hero" in cur && cur.hero;
   const hasCta = !!cur && (("cta" in cur && cur.cta) || isHero);
   const H = GROW_FILM.hero;
 
+  const media = (
+    <>
+      {/* canvas が動き出すまでの受け皿(1コマ目) */}
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcSet={`${GROW_FILM.spDir}/f_0001.jpg`} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${GROW_FILM.pcDir}/f_0001.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-right" />
+      </picture>
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" aria-hidden />
+    </>
+  );
+
   return (
+    <>
+    {/* page: 映画を画面に貼り付けてページ全体の背景にする。下の区画は各区画の白い薄幕がかぶさる */}
+    {PAGE && <div className="fixed inset-0 -z-50 bg-[#0b0d12]" aria-hidden>{media}</div>}
     <section
       ref={wrapRef}
       id="film"
       aria-label={GROW_FILM.label}
-      className="relative bg-[#0b0d12]"
-      style={{ height: `${GROW_FILM.heightVh}vh` }}
+      className={PAGE ? "relative" : "relative bg-[#0b0d12]"}
+      style={PAGE ? undefined : { height: `${GROW_FILM.heightVh}vh` }}
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        {/* canvas が動き出すまでの受け皿(1コマ目) */}
-        <picture>
-          <source media="(max-aspect-ratio: 9/10)" srcSet={`${GROW_FILM.spDir}/f_0001.jpg`} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${GROW_FILM.pcDir}/f_0001.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-right" />
-        </picture>
-        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" aria-hidden />
+      <div className={`${PAGE ? "relative" : "sticky top-0"} h-[100svh] w-full overflow-hidden`}>
+        {!PAGE && media}
         {/* 文字を読みやすくする影(PC は左から、スマホは下から) */}
         <div
           className="absolute inset-0 pointer-events-none hidden md:block"
@@ -206,7 +228,8 @@ export default function GrowFilm() {
         />
 
         {GROW_FILM.chapters.map((c, i) => {
-          const on = chapter === i;
+          if (PAGE && i !== HERO_I) return null; // page は冒頭の1画面に Hero の文字だけ出す
+          const on = shown === i;
           const brand = "brand" in c && c.brand;
           if ("hero" in c && c.hero) {
             // LP の Hero 区画と同じ中身。画面の高さに収まるよう少し小さめにし、スマホでは数字を省く
@@ -335,5 +358,6 @@ export default function GrowFilm() {
         )}
       </div>
     </section>
+    </>
   );
 }
